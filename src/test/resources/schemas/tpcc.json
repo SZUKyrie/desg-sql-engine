@@ -1,0 +1,57 @@
+{
+  "schemaName": "tpcc",
+  "tables": [
+    {
+      "name": "warehouse",
+      "columns": [
+        {"name": "w_id", "type": "INTEGER", "nullable": false},
+        {"name": "w_name", "type": "VARCHAR", "precision": 10},
+        {"name": "w_tax", "type": "DECIMAL", "precision": 4, "scale": 4},
+        {"name": "w_ytd", "type": "DECIMAL", "precision": 12, "scale": 2}
+      ]
+    },
+    {
+      "name": "district",
+      "columns": [
+        {"name": "d_id", "type": "INTEGER", "nullable": false},
+        {"name": "d_w_id", "type": "INTEGER", "nullable": false},
+        {"name": "d_name", "type": "VARCHAR", "precision": 10},
+        {"name": "d_next_o_id", "type": "INTEGER"}
+      ]
+    },
+    {
+      "name": "customer",
+      "columns": [
+        {"name": "c_id", "type": "INTEGER", "nullable": false},
+        {"name": "c_d_id", "type": "INTEGER", "nullable": false},
+        {"name": "c_w_id", "type": "INTEGER", "nullable": false},
+        {"name": "c_first", "type": "VARCHAR", "precision": 16},
+        {"name": "c_last", "type": "VARCHAR", "precision": 16},
+        {"name": "c_balance", "type": "DECIMAL", "precision": 12, "scale": 2}
+      ]
+    },
+    {
+      "name": "orders",
+      "columns": [
+        {"name": "o_id", "type": "INTEGER", "nullable": false},
+        {"name": "o_d_id", "type": "INTEGER", "nullable": false},
+        {"name": "o_w_id", "type": "INTEGER", "nullable": false},
+        {"name": "o_c_id", "type": "INTEGER"},
+        {"name": "o_entry_d", "type": "TIMESTAMP"},
+        {"name": "o_carrier_id", "type": "INTEGER"}
+      ]
+    },
+    {
+      "name": "order_line",
+      "columns": [
+        {"name": "ol_o_id", "type": "INTEGER", "nullable": false},
+        {"name": "ol_d_id", "type": "INTEGER", "nullable": false},
+        {"name": "ol_w_id", "type": "INTEGER", "nullable": false},
+        {"name": "ol_number", "type": "INTEGER", "nullable": false},
+        {"name": "ol_i_id", "type": "INTEGER"},
+        {"name": "ol_amount", "type": "DECIMAL", "precision": 6, "scale": 2},
+        {"name": "ol_delivery_d", "type": "TIMESTAMP"}
+      ]
+    }
+  ]
+}
